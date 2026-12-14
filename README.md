@@ -1,5 +1,5 @@
 # ibarzabalhec.github.io
 
-Héctor Ibarzábal, work samples and resume. The page only; its source is private.
+Héctor Ibarzábal, commercial real estate portfolio. Static site.
 
-All rights reserved.
+Live: https://ibarzabalhec.github.io/

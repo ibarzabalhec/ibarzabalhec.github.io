@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Structure Matrioshka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: nested frames, each level opens inside the one above, general to specific */
+  --paper:#f1f3f5; --card:#ffffff; --ink:#0c141e; --soft:#4a5563; --hair:#dfe3e8; --wash:#e8ebef;
+  --debt:#13213a; --equity:#9b6a43; --hr:#4f7f71; --accent:#a37a22;
+  --on-debt:#ffffff; --on-equity:#ffffff; --on-hr:#ffffff;
+  --display:'Archivo', 'Helvetica Neue', Arial, sans-serif; --body:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f141b; --card:#161d27; --ink:#e9edf2; --soft:#a7b1bd; --hair:#2a3340; --wash:#1d2531;
+  --debt:#8fa9d4; --equity:#d7a77f; --hr:#86bfae; --accent:#d4ad5a;
+  --on-debt:#0c141e; --on-equity:#0c141e; --on-hr:#0c141e; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0f141b; --card:#161d27; --ink:#e9edf2; --soft:#a7b1bd; --hair:#2a3340; --wash:#1d2531;
+  --debt:#8fa9d4; --equity:#d7a77f; --hr:#86bfae; --accent:#d4ad5a;
+  --on-debt:#0c141e; --on-equity:#0c141e; --on-hr:#0c141e; color-scheme:dark;}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 48px}
+h1{font-family:var(--display);font-size:clamp(28px,4vw,40px);font-weight:700;font-stretch:92%;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+h2{font-size:22px;font-weight:700;font-stretch:94%;line-height:1.2;text-wrap:balance}
+h3{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.eyebrow{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.top p{color:var(--soft);max-width:62ch;margin-top:8px}
+.dolls{display:flex;align-items:center;gap:10px}
+.dolls button{position:relative;width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer}
+.dolls span{position:absolute;border:1.5px solid var(--soft);border-radius:10px;opacity:.35}
+.dolls span.on{opacity:1;border-color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--wash);padding:3px;border-radius:8px}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--soft);padding:8px 12px;border-radius:6px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--hair)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.ctl .lbl{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.frame{border:1.5px solid var(--hair);border-radius:16px;padding:10px clamp(8px,1.6vw,16px) clamp(10px,1.6vw,16px);background:var(--paper)}
+.frame.inner{background:var(--card);border-color:var(--hair);padding:clamp(16px,2.4vw,28px)}
+.tab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:4px 6px 10px}
+.tab b{font-size:15px;font-weight:700}
+.tab small{font-size:13px;color:var(--soft)}
+.tab .up{margin-left:auto;font-size:13px;font-weight:600;color:var(--soft)}
+.tab:hover .up,.tab:focus-visible .up{color:var(--ink)}
+.tab:focus-visible,.card:focus-visible,.seg button:focus-visible,.dolls button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.open{animation:open .28s ease-out both}
+@keyframes open{from{opacity:.55;transform:scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.open{animation:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 22px}
+.kpi{background:var(--wash);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:700;font-stretch:94%}
+.kpi span{font-size:13px;color:var(--soft)}
+.strats{display:grid;grid-template-columns:3fr 2fr 3fr;gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--hair);border-top:6px solid var(--c);border-radius:12px;padding:16px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--c)}
+.card .nm{font-size:20px;font-weight:700;font-stretch:94%}
+.card .meta{font-size:14px;color:var(--soft)}
+.bar{height:10px;border-radius:5px;background:var(--wash);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+.barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:650;padding:4px 9px;border-radius:6px;border:1.5px solid var(--c);color:var(--ink)}
+.chip.ok{background:var(--c);color:var(--onc)}
+.chip.if{border-style:dashed}
+.chip.off{border-color:var(--hair);color:var(--soft);text-decoration:line-through}
+.go{margin-top:auto;font-size:13px;font-weight:650;color:var(--soft)}
+.rules{margin-top:22px;border-top:1px solid var(--hair);padding-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{font-size:14px;color:var(--soft)}
+.rule b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:14px;border-radius:4px;border:1.5px solid var(--soft)}
+.sw.ok{background:var(--soft)}.sw.if{border-style:dashed}
+.head2{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.def{color:var(--soft);max-width:70ch;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card.alt{border-style:dashed;border-top-style:solid}
+.status{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.big{font-size:28px;font-weight:700;font-stretch:92%;line-height:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.blk{display:flex;flex-direction:column;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hl td{background:var(--wash);font-weight:650}
+.tw{overflow-x:auto}
+ul.l{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.btn{align-self:flex-start;font:inherit;font-size:14px;font-weight:650;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.note{font-size:13px;color:var(--soft)}
+.scn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scn div{background:var(--wash);border-radius:8px;padding:10px}
+.scn b{display:block;font-size:18px;font-weight:700}
+.scn span{font-size:12px;color:var(--soft)}
+.scn div.cur{box-shadow:inset 0 0 0 2px var(--accent)}
+.foot{margin-top:28px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+@media (max-width:860px){.strats,.rules,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.scn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Northstar Real Assets · Cedar and Summit · Exhibits 1, 4 and 5</div>
+      <h1>Structures by strategy, general to specific</h1>
+      <p>$800M of capacity, three strategies, six permitted structures. Open a strategy, then a structure, then its numbers. Each structure sits in one strategy only.</p>
+    </div>
+    <nav class="dolls" id="dolls" aria-label="Depth"></nav>
+  </div>
+  <div class="ctl"><span class="lbl">Scenario</span><div class="seg" id="scen" role="group" aria-label="Scenario"></div></div>
+  <main id="view"></main>
+  <div class="foot">
+    <span>Case figures from the NREC 2026 case, Exhibits 1, 2, 4 and 5. Returns before Northstar fees and carried interest.</span>
+    <span>Not in the case: SOFR 3.9%, joint venture debt 6.25%, Higher Return borrowing 6.9%, five-year holds, 1.5% exit costs. Illustrative checks on the team’s pro forma.</span>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const SCEN = [
+  {k:'cur', name:'Current plan', by:{debt:99.6, equity:22.8, hr:140.0}},
+  {k:'max', name:'Max, no preferred', by:{debt:132.2, equity:31.9, hr:140.0}},
+  {k:'cv', name:'With convertible', by:{debt:132.2, equity:181.9, hr:140.0}},
+  {k:'sw', name:'Swap', by:{debt:126.5, equity:200.0, hr:140.0}}];
+let sc = 'cur';
+try { const s = localStorage.getItem('nsm-scen'); if (SCEN.some(x => x.k === s)) sc = s; } catch (e) {}
+
+const ST = {
+  debt:{id:'core-debt', name:'Core Debt', cap:300, target:'8-10% levered', c:'var(--debt)', onc:'var(--on-debt)',
+    lev:'Back-levers loans at up to 80% advance (Exhibit 2: repo about 1 point inside the loan spread, floor SOFR + 1.30)', life:'Perpetual',
+    def:'Credit capital for durable contractual income, strong collateral coverage and downside protection.', homes:['cedar-a'], alts:[]},
+  equity:{id:'core-equity', name:'Core Equity', cap:200, target:'9-11% levered', c:'var(--equity)', onc:'var(--on-equity)',
+    lev:'Asset leverage up to 60%', life:'Perpetual',
+    def:'Long-duration equity for durable income, capital preservation and moderate appreciation.', homes:['cedar-c','summit-a'], alts:['cedar-b','summit-b']},
+  hr:{id:'higher-return', name:'Higher Return', cap:300, target:'15%+ levered', c:'var(--hr)', onc:'var(--on-hr)',
+    lev:'No leverage limit per investment. Fund leverage up to 75%, 50% today', life:'Five-year investment period plus three years',
+    def:'Closed-end capital for operating, leasing, development, redevelopment or capital-structure risk, across equity, credit and structured capital.', homes:['summit-b','cedar-b','summit-c'], alts:[]}};
+
+const pc = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const m = v => '$' + (Math.round(v * 10) / 10).toFixed(1) + 'M';
+const T = (head, rows, opts = {}) => `<div class="tw"><table><thead><tr>${head.map((h, i) => `<th class="${i && opts.num !== false ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${r.hl ? 'hl' : ''}">${(r.c || r).map((c, i) => `<td class="${i && opts.num !== false ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const SX = {
+ 'cedar-a':{name:'Cedar A', title:'First-mortgage refinancing', home:'debt', cp:'Cedar', status:'In every plan',
+   fit:{ok:true, label:'10.7%'}, offered:'Loan at SOFR + 2.75 (6.65%), 80% funded on repo at SOFR + 1.75. Return on Northstar equity: (6.65% − 0.8 × 5.65%) ÷ 0.2 = 10.7%.',
+   terms:[['Collateral','MF and BTR lease-ups'],['Size','$100M to $150M of existing loans'],['Term','3 years plus two 1-year extensions'],['Use of proceeds','Must retire the selected existing loans'],['Negotiable','Loan amount, spread, fees, amortization, extension tests, reserves, covenants']],
+   stated:'$150M of existing loans', draw:132.2, drawWhy:'MF-3, BTR-3 and BTR-4 ($135.5M of existing loans) is the only set inside $150M that retires both loans due by January 2027. Exhibit 4.5 sizing caps it at $132.2M, so Cedar pays down $3.3M.',
+   returns:[['Base: 80% advance, repo SOFR + 1.75','10.7%'],['Lease-up pricing at SOFR + 3.00','10.9%'],['75% advance','9.7%'],['Downside: 70% advance, repo SOFR + 2.25','7.8%'],['Severe: default, value 35% below Q3, sale in year 3','Equity lost']],
+   scen:{cur:[99.6,'MF-3 and BTR-3'],max:[132.2,'Adds BTR-4'],cv:[132.2,'Adds BTR-4'],sw:[126.5,'MF-4, MF-5 and BTR-4']},
+   excl:['Rule 1: no Cedar B preferred on the assets this loan covers.','One Structure A refinancing per deal. A second loan on other assets would breach the $150M range.','On today’s NOI the loan covers 0.90x of its interest, so it needs an interest reserve.','The swap moves the loan to MF-4, MF-5 and BTR-4. MF-3 then needs an outside lender to meet Cedar’s December 31 timing.'],
+   numbers:() => `<div class="two"><div class="blk"><h3>Sizing by asset, Exhibit 4.5</h3>${T(['Asset','Test','Debt-yield limit','72.5% LTV','Loan','Existing'], [
+  ['MF-3 Austin','6% on current NOI','$63.3M','$65.3M','$63.3M','$67.5M'],['BTR-3 Phoenix','8% on stabilized NOI','$40.0M','$36.3M','$36.3M','$38.0M'],['BTR-4 Nashville','8% on stabilized NOI','$34.4M','$32.6M','$32.6M','$30.0M'],{hl:1,c:['Total','','$137.7M','$134.1M','$132.2M','$135.5M']}])}
+  <p class="note">MF-3 is less transitional in Exhibit 4.5, BTR-3 more transitional. BTR-4 is not in 4.5 and is treated like BTR-3; it sizes on LTV under either test.</p></div>
+  <div class="blk"><h3>Return on Northstar equity by repo terms</h3>${T(['Advance','SOFR + 1.25','SOFR + 1.75','SOFR + 2.25'], [['80%','12.7%','10.7%','8.7%'],['75%','11.2%','9.7%','8.2%'],['70%','10.2%','9.0%','7.8%']])}
+  <p class="note">Exhibit 2: whole loans at SOFR + 2.20 to 3.00, best for stabilized residential. Repo advances up to 80% at about 1 point inside the loan spread, floor SOFR + 1.30. Above the floor, the return equals the coupon plus 4 points at 80%.</p></div></div>`},
+ 'cedar-b':{name:'Cedar B', title:'Asset-level preferred equity', home:'hr', alt:'equity', cp:'Cedar', status:'Declined, except the swap',
+   fit:{ok:false, label:'15% if levered'}, altFit:{ok:true, label:'12% as offered'},
+   altTitle:'preferred held in Core Equity', altMeta:'Held at 12%, no added leverage', altStatus:'Either/or with Higher Return',
+   altDef:'The same preferred, held in Core Equity at 12% as offered. The swap holds it here: $18.1M on MF-3 and BTR-3, the last of the $200M. It sits behind a 71% first mortgage, above Core Equity’s 60% leverage limit, so Higher Return is the better fit for preferred. It counts once, in one strategy.',
+   offered:'Returns capped at 12%. Higher Return reaches about 15% only by borrowing about 40% against the position at 6.9%.',
+   terms:[['Collateral','MF and/or BTR, junior to replacement first mortgages'],['Size','Up to $50M'],['Return','Cap no greater than 12%'],['Redemption','Sponsor may redeem within 5 years'],['Negotiable','Current pay and accrual mix, priority return, minimum multiple, control rights, cash sweeps, exit']],
+   stated:'$50M', draw:26.8, drawWhy:'With the loan on MF-3, BTR-3 and BTR-4, Rule 1 leaves MF-4 Charlotte and MF-5 Denver. Behind their $96.5M of loans, keeping the last dollar at 85% of value allows about $27M. On MF-3 and BTR-3 behind an outside mortgage, about $19M.',
+   returns:[['Base: 12%, 8% paid, the rest accrues, redeemed in year 5','12.0%'],['In Higher Return, borrowing 40% at 6.9%','15.0%'],['Downside: value 10% below Q3 at the sale','9.8%'],['Severe: value 35% below Q3, sale in year 3','−92.0%']],
+   scen:{cur:[0,'Declined'],max:[0,'Declined'],cv:[0,'Declined'],sw:[18.1,'MF-3 and BTR-3, in Core Equity','equity']},
+   excl:['Rule 1: never on an asset where Northstar holds the Cedar A loan.','Counts once against the $50M cap, whichever assets it sits on.','One strategy only: Higher Return at about 15% levered, or Core Equity at 12% as in the swap.'],
+   numbers:() => `<div class="two"><div class="blk"><h3>Attachment on MF-3 and BTR-3, $140M of value</h3>${T(['Preferred','Last dollar, share of value'], [['$10.0M','78.3%'],{hl:1,c:['$18.1M','84.1%']},['$20.0M','85.4%'],['$26.4M','90.0%'],['$40.4M','100.0%'],['$50.0M','106.8%']])}
+      <p class="note">Behind a $99.6M first mortgage sized like Exhibit 4.5. The preferred starts at 71.1% of value. Value can fall about 8% before the year-5 claim of $22.7M is short.</p></div>
+      <div class="blk"><h3>Where it can sit</h3>${T(['Assets','Value','Loans ahead','85% limit'], [['MF-4 + MF-5','$145.0M','$96.5M','$26.8M'],['MF-3 + BTR-3','$140.0M','$99.6M','$19.4M']])}
+      <p class="note">Occupancy, Exhibit 4.2: MF-3 82%, BTR-3 78%, MF-4 84%, MF-5 85%. MF-4 and MF-5 loans mature June and September 2027.</p></div></div>`},
+ 'cedar-c':{name:'Cedar C', title:'Manufactured housing joint venture', home:'equity', cp:'Cedar', status:'In every plan',
+   fit:{ok:true, label:'11.7 to 13.5%'}, offered:'49% of MHC-2, MHC-3 and MHC-6 (Texas and Arizona, no state lot-rent cap) at the Q3 appraisal, a 5.5% entry yield. 13.5% at 50% leverage, 11.7% at 30%.',
+   terms:[['Assets','Up to three stabilized communities'],['Stake','Up to 49%, price based on the Q3 appraisal'],['Management','Sponsor keeps it'],['Negotiable','Asset selection, valuation, leverage, fees, governance, hold period, buy-sell rights']],
+   stated:'No dollar cap', draw:51.5, drawWhy:'49% of the three largest communities (MHC-1, MHC-2, MHC-5) is $26.9M with their mortgages in place, or $51.5M if Northstar’s money retires them. Leverage is negotiable.',
+   returns:[['Base at 30% leverage, 4% growth, flat exit','11.7%'],['Base at 50% leverage','13.5%'],['2% growth at 30%','8.3%'],['Exit at the 5.7% REIT implied cap, 30%','10.7%'],['Downside at 30%: 2% growth, +50 bps, 7.25% refinance','5.8%'],['Severe at 30%','−3.6%']],
+   scen:{cur:[22.8,'50% leverage'],max:[31.9,'30% leverage'],cv:[31.9,'30% leverage'],sw:[31.9,'30% leverage']},
+   excl:['One strategy: Core Equity. Higher Return’s 15% is out of reach.','At most three communities. A fourth breaks Structure C.','Separate assets from the Cedar A loan, so Rule 1 holds.'],
+   numbers:() => `<div class="two"><div class="blk"><h3>Leverage options, Texas and Arizona set</h3>${T(['Leverage','Northstar equity','Base','2% growth','Debt retired','Cash to Cedar'], [['50%','$22.8M','13.5%','9.0%','$0.0M','$22.8M'],['40%','$27.3M','12.4%','8.6%','$9.3M','$18.0M'],{hl:1,c:['30%','$31.9M','11.7%','8.3%','$18.6M','$13.3M']},['20%','$36.5M','11.0%','8.0%','$27.9M','$8.6M'],['0%','$45.6M','10.2%','7.7%','$46.5M','−$0.9M']])}
+      <p class="note">At 30%, Cedar still gets about $13.3M, enough for its $10M of GP commitments. Prepayment costs on the existing loans are not in the case.</p></div>
+      <div class="blk"><h3>Communities</h3>${T(['Community','Market','Q3 value','NOI','Debt'], [['MHC-2','Dallas-Fort Worth','$38.0M','$2.10M','$19.0M'],['MHC-3','Phoenix','$30.0M','$1.65M','$15.0M'],['MHC-6','Houston','$25.0M','$1.35M','$12.5M'],['MHC-1','Seattle-Tacoma','$32.0M','$1.75M','$15.4M'],['MHC-5','Inland Empire','$35.0M','$1.95M','$15.8M']])}
+      <p class="note">MHC-1 and MHC-5 make the largest set but sit under Washington’s lot-rent cap and California rent rules.</p></div></div>`},
+ 'summit-a':{name:'Summit A', title:'Corporate convertible preferred', home:'equity', cp:'Summit', status:'Only if repriced',
+   fit:{ok:false, label:'9% if repriced'}, offered:'7% coupon as proposed, which misses 9-11%. Héctor’s call: in only at a 9% dividend, with conversion at $19.55 counted as upside.',
+   terms:[['Size','$100M to $150M'],['Coupon','7% cash, proposed'],['Conversion','15% premium, $19.55 a share against $17.00'],['Maturity','7 years, callable after year 4'],['Negotiable','All terms, governance and downside protections']],
+   stated:'$150M', draw:150, drawWhy:'The stated maximum. It is a claim on all of Summit, life science included, and ranks behind $920M of debt.',
+   returns:[['Base at 9%, stock flat at $17','9.0%'],['Stock at $21 by year 5','10.2%'],['Stock at the $25.00 NAV','13.3%'],['As proposed at 7%, stock flat','7.0%'],['Downside: two dividends skipped','5.5%'],['Severe: dividend stops after year 2, 70% back','−2.9%']],
+   scen:{cur:[0,'Not used'],max:[0,'Not used'],cv:[150,'9% dividend'],sw:[150,'9% dividend']},
+   excl:['Separate security from the Summit B joint venture, so Rule 1 holds with B in Higher Return.','Shares Core Equity with Cedar C: $150M plus $31.9M leaves $18.1M of room.','With the convertible at $150M, Summit is about 64% of what Northstar deploys.'],
+   numbers:() => `<div class="blk"><h3>IRR by Summit’s stock price in year 5</h3>${T(['Dividend','$17','$19.55','$20','$21','$22','$23','$24','$25'], [{hl:1,c:['9%, repriced','9.0%','9.0%','9.4%','10.2%','11.0%','11.8%','12.5%','13.3%']},['7%, as proposed','7.0%','7.0%','7.4%','8.3%','9.1%','9.9%','10.7%','11.4%']])}
+      <p class="note">Below the $19.55 conversion price the return is the dividend. At 7%, the stock must reach $21.89 by year 5 to clear 9%. The preferred attaches at 57.5% of the stock-implied value of $1.6B and ends at 66.9% at $150M.</p></div>`},
+ 'summit-b':{name:'Summit B', title:'Medical office and seniors joint venture', home:'hr', alt:'equity', cp:'Summit', status:'In every plan',
+   fit:{ok:false, label:'15.8% if levered'}, altFit:{ok:true, label:'MOB 11.4%'},
+   altTitle:'medical office in Core Equity', altMeta:'Medical office instead of seniors', altStatus:'Either/or with Higher Return',
+   altDef:'Summit B with medical office in place of seniors. Same joint venture and same $140M cap, so it replaces the seniors position. 11.4% at 3% growth, 9.4% at 2%, 7.9% at a 6.6% exit.', offered:'Seniors at the 41% segment leverage returns 14.7%, just short of 15%. Higher Return borrowing $21M against its $140M stake lifts it to 15.8%.',
+   terms:[['Size','$80M to $140M of proceeds'],['Stake','Up to 49% at the Q3 appraisal'],['Management','Summit keeps it'],['Use of proceeds','Maturities and life science'],['Negotiable','Portfolio composition and asset selection']],
+   stated:'$140M', draw:140, drawWhy:'The $140M cap binds first: 49% of both segments would allow $408M, and seniors alone $185M. $140M buys 37.1% of seniors equity.',
+   returns:[['Seniors, Higher Return borrows 15% of its stake','15.8%'],['Seniors with no added leverage','14.7%'],['3% growth, levered','11.5%'],['Exit at the 6.4% REIT consensus NAV cap, levered','11.6%'],['Downside, levered','8.2%'],['Severe, levered','−3.5%'],['Medical office instead, Core Equity, 3% growth','11.4%']],
+   scen:{cur:[140,'Seniors, 14.7%'],max:[140,'Seniors, levered'],cv:[140,'Seniors, levered'],sw:[140,'Seniors, levered']},
+   excl:['One joint venture, one $140M. Seniors in Higher Return or medical office in Core Equity, not both.','Leverage sits at Higher Return. Debt inside the joint venture would push Summit past $140M of proceeds.','Separate security from Summit A, so both can be held.'],
+   numbers:() => `<div class="two"><div class="blk"><h3>Seniors: leverage on Higher Return’s stake</h3>${T(['Option','Equity','Look-through LTV','Base','3% growth','6.4% exit'], [['No added leverage','$140.0M','41.0%','14.7%','10.8%','11.0%'],{hl:1,c:['Borrows 15%, $21M','$119.0M','49.8%','15.8%','11.5%','11.6%']},['Borrows 25%, $35M','$105.0M','55.7%','16.8%','12.0%','12.2%']])}
+      <p class="note">Exhibit 2: seniors REITs trade at a 3.7% implied cap, a 98% premium, while analysts put NAV at a 6.4% cap. Summit’s appraisal implies 5.6%.</p></div>
+      <div class="blk"><h3>Segments, Exhibit 5.1 and 5.2</h3>${T(['Segment','GAV','NOI','Occupancy','LTV','Same-store NOI'], [['Seniors housing','$640M','$36M','90%','41%','+18%'],['Medical office','$800M','$47M','92%','43%','+3%']])}
+      <p class="note">Medical office REITs: 6.6% NAV cap, 7.4% implied. Summit’s medical office appraisal implies 5.9%. At a 6.6% exit, a medical office joint venture returns 7.9%.</p></div></div>`},
+ 'summit-c':{name:'Summit C', title:'Life science preferred or joint venture', home:'hr', cp:'Summit', status:'Declined',
+   fit:{ok:false, label:'15% if levered'}, offered:'12% preferred return. Higher Return reaches about 15% only by borrowing about 40% against it, behind 67% segment leverage.',
+   terms:[['Size','$80M to $120M'],['Return','12% preferred'],['Priority','Future capital funded first'],['Negotiable','Funding priority, control rights, cash sweeps, remedies']],
+   stated:'$120M', draw:120, drawWhy:'The stated maximum. The case does not let Northstar pick Harbor Point alone.',
+   returns:[['Preferred return','12.0%'],['In Higher Return, borrowing about 40%','About 15%'],['Life science REITs to NAV','−41%']],
+   scen:{cur:[0,'Declined'],max:[0,'Declined'],cv:[0,'Declined'],sw:[0,'Declined']},
+   excl:['Separate segment and security from Summit B, so Rule 1 holds.','Would bring Summit concentration higher still.','Declined: preferred, and life science.'],
+   numbers:() => `<div class="two"><div class="blk"><h3>Life science segment, Exhibit 5.1 and 5.2</h3>${T(['Metric','Value'], [['GAV','$480M'],['NOI','$14M, a 2.9% yield'],['Occupancy','68%'],['Segment LTV','67%'],['Same-store NOI','−2%'],['24-month capital need','$75M of $110M']])}</div>
+      <div class="blk"><h3>Harbor Point Labs, Exhibit 5.4</h3>${T(['Metric','Value'], [['Appraisal','$112M'],['Debt','$60M'],['Leased / occupied','62% / 58%'],['NOI now / stabilized','$2.9M / $8.0M'],['Remaining TI, leasing and capex','$26M'],['Stabilization','Year-end 2029']])}
+      <p class="note">Exhibit 2: life science REITs trade 41% below NAV at an 8.8% implied cap.</p></div></div>`}
+};
+
+
+const RULES = [
+  ['One strategy per structure', 'Each structure is counted once, in one strategy. Alternatives are either/or.'],
+  ['Rule 1', 'Two strategies in one counterparty only through separate securities, never the debt and equity of one investment.'],
+  ['Cedar A and B', 'Cannot share assets. With the loan on MF-3, BTR-3 and BTR-4, the preferred can only use MF-4 and MF-5.'],
+  ['Summit B', 'One joint venture, $140M at most. Seniors in Higher Return or medical office in Core Equity.'],
+  ['Listed structures only', 'Cedar GP equity, co-GP capacity and holding-company capital are not structures Northstar can buy.'],
+  ['Capacity', 'Core Equity tops out at $200M: Cedar C at $51.5M plus Summit A at $150M would exceed it by $1.5M.']];
+
+function route() { return (location.hash || '').replace('#', ''); }
+function parse(h) {
+  if (!h) return {d:0};
+  for (const [k, s] of Object.entries(ST)) if (s.id === h) return {d:1, st:k};
+  if (h.endsWith('-numbers') && SX[h.replace('-numbers', '')]) { const x = h.replace('-numbers', ''); return {d:3, st:SX[x].home, sx:x}; }
+  const via = h.split('--');
+  const sk = via.length === 2 ? Object.keys(ST).find(k => ST[k].id === via[1]) : null;
+  if (sk && SX[via[0]] && SX[via[0]].alt === sk) return {d:2, st:sk, sx:via[0]};
+  if (SX[h]) return {d:2, st:SX[h].home, sx:h};
+  return {d:0};
+}
+const usedBy = k => SCEN.find(x => x.k === sc).by[k];
+const amtIn = (x, k, c = sc) => { const e = SX[x].scen[c]; const where = e[2] || SX[x].home; return where === k ? e[0] : 0; };
+function chip(sx, stk) {
+  const s = SX[sx]; const f = (stk && s.alt === stk) ? s.altFit : s.fit; const st = ST[stk || s.home];
+  return `<span class="chip ${f.ok ? 'ok' : 'if'}" style="--c:${st.c};--onc:${st.onc}">${s.name} · ${f.label}</span>`;
+}
+function stratCard(k) {
+  const s = ST[k], used = usedBy(k);
+  return `<button class="card" style="--c:${s.c};--onc:${s.onc}" data-go="${s.id}">
+    <span class="nm">${s.name}</span><span class="meta">$${s.cap}M · ${s.target}</span>
+    <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, used / s.cap * 100)}%"></i></span>
+    <span class="barlbl"><span>${m(used)} deployed</span><span>${Math.round(used / s.cap * 100)}% of capacity</span></span>
+    <span class="chips">${s.homes.map(x => chip(x, k)).join('')}${s.alts.map(x => chip(x, k).replace('">' + SX[x].name, '">or ' + SX[x].name)).join('')}</span>
+    <span class="go">Open ${s.name}</span></button>`;
+}
+function level0() {
+  const S = SCEN.find(x => x.k === sc), tot = S.by.debt + S.by.equity + S.by.hr;
+  return `<section class="frame inner open" aria-label="Northstar capacity">
+   <div class="head2"><h2>$800M across three strategies</h2><span class="note">${S.name}</span></div>
+   <div class="kpis"><div class="kpi"><b>${m(tot)}</b><span>Deployed</span></div><div class="kpi"><b>${m(800 - tot)}</b><span>Retained</span></div><div class="kpi"><b>$636.9M</b><span>Stated maximum, all six</span></div><div class="kpi"><b>$619.0M</b><span>Most drawable, each deal once</span></div></div>
+   <div class="strats">${['debt', 'equity', 'hr'].map(stratCard).join('')}</div>
+   <div class="legend"><span><i class="sw ok"></i>Clears the target as offered</span><span><i class="sw if"></i>Clears it only with leverage or a better price</span></div>
+   <div class="rules">${RULES.map(r => `<div class="rule"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div></section>`;
+}
+function sxCard(x, k, alt) {
+  const s = SX[x], st = ST[k], f = alt ? s.altFit : s.fit, amt = amtIn(x, k);
+  return `<button class="card ${alt ? 'alt' : ''}" style="--c:${st.c};--onc:${st.onc}" data-go="${alt ? x + '--' + st.id : x}">
+    <span class="status">${alt ? s.altStatus : s.status}</span>
+    <span class="nm">${s.name}</span><span class="meta">${alt ? s.altMeta : s.title}</span>
+    <span class="chips"><span class="chip ${f.ok ? 'ok' : 'if'}" style="--c:${st.c};--onc:${st.onc}">${f.label}</span></span>
+    <span class="barlbl"><span>Most it takes: <b>${m(s.draw)}</b></span><span>${amt ? m(amt) + ' in this scenario' : 'Not in this scenario'}</span></span>
+    <span class="go">Open ${s.name}</span></button>`;
+}
+function level1(k) {
+  const s = ST[k], used = usedBy(k), sum = s.homes.reduce((q, x) => q + SX[x].draw, 0);
+  return `<section class="frame inner open"><div class="head2"><h2>${s.name}: $${s.cap}M, ${s.target}</h2><span class="note">${m(used)} deployed in ${SCEN.find(x => x.k === sc).name.toLowerCase()}</span></div>
+   <p class="def">${s.def} ${s.lev}. Fund life: ${s.life.toLowerCase()}.</p>
+   <div class="grid">${s.homes.map(x => sxCard(x, k, false)).join('')}${s.alts.map(x => sxCard(x, k, true)).join('')}</div>
+   ${s.alts.length ? `<p class="note" style="margin-top:14px">Dashed cards are either/or: each is the same security as a card in Higher Return and counts in one strategy only.</p>` : ''}
+   <p class="note" style="margin-top:14px">Most the structures housed here can take together: ${m(sum)}${sum > s.cap ? `, above the $${s.cap}M capacity, so ${s.name} caps at $${s.cap}M` : ` of $${s.cap}M capacity`}.</p></section>`;
+}
+function level2(x, k) {
+  const s = SX[x], st = ST[k], alt = s.alt === k, f = alt ? s.altFit : s.fit;
+  return `<section class="frame inner open" style="--c:${st.c};--onc:${st.onc}"><div class="head2"><h2>${s.name}: ${alt ? s.altTitle : s.title}</h2><span class="chip ${f.ok ? 'ok' : 'if'}">${f.label}</span></div>
+   <p class="def">${alt ? s.altDef : s.offered}</p>
+   <div class="two"><div class="blk"><h3>Terms offered, Exhibit ${s.cp === 'Cedar' ? '4.4' : '5.3'}</h3>${T(['Term', 'Case'], s.terms, {num:false})}</div>
+   <div class="blk"><h3>Most it can take</h3><div><span class="big">${m(s.draw)}</span> <span class="note">stated: ${s.stated}</span></div><p style="font-size:14px">${s.drawWhy}</p>
+   <h3 style="margin-top:8px">In each scenario</h3><div class="scn">${SCEN.map(c => `<div class="${c.k === sc ? 'cur' : ''}"><b>${s.scen[c.k][0] ? m(s.scen[c.k][0]) : '$0'}</b><span>${c.name}: ${s.scen[c.k][1]}</span></div>`).join('')}</div></div></div>
+   <div class="two" style="margin-top:20px"><div class="blk"><h3>Returns to Northstar</h3>${T(['Case', 'Return'], s.returns)}</div>
+   <div class="blk"><h3>Exclusivity and limits</h3><ul class="l">${s.excl.map(e => `<li>${e}</li>`).join('')}</ul><button class="btn" data-go="${x}-numbers">Open the numbers</button></div></div></section>`;
+}
+function level3(x) { const s = SX[x]; return `<section class="frame inner open"><div class="head2"><h2>${s.name}: the numbers</h2><span class="note">${s.title}</span></div>${s.numbers()}</section>`; }
+function tab(label, sub, to) { return `<button class="tab" data-go="${to}"><b>${label}</b><small>${sub}</small><span class="up">Back to ${label}</span></button>`; }
+function render() {
+  const p = parse(route()); const v = $('#view');
+  let inner = '';
+  if (p.d === 0) inner = level0();
+  else if (p.d === 1) inner = level1(p.st);
+  else if (p.d === 2) inner = level2(p.sx, p.st);
+  else inner = level3(p.sx);
+  let html = inner;
+  if (p.d >= 3) html = `<div class="frame">${tab(SX[p.sx].name, SX[p.sx].title, p.sx)}${html}</div>`;
+  if (p.d >= 2) html = `<div class="frame">${tab(ST[p.st].name, '$' + ST[p.st].cap + 'M · ' + ST[p.st].target, ST[p.st].id)}${html}</div>`;
+  if (p.d >= 1) html = `<div class="frame">${tab('Northstar', '$800M · three strategies', '')}${html}</div>`;
+  v.innerHTML = html;
+  $('#dolls').innerHTML = [0, 1, 2, 3].map(i => `<button aria-label="Level ${i + 1}${i === p.d ? ', current' : ''}" data-depth="${i}" ${i > p.d ? 'disabled' : ''}>${[0, 1, 2, 3].map(j => `<span class="${j <= i ? 'on' : ''}" style="inset:${j * 6}px"></span>`).join('')}</button>`).join('');
+  $('#scen').innerHTML = SCEN.map(c => `<button class="${c.k === sc ? 'on' : ''}" data-sc="${c.k}" aria-pressed="${c.k === sc}">${c.name}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { const to = g.getAttribute('data-go'); if (('#' + to) === location.hash || (!to && !location.hash)) render(); else location.hash = to; window.scrollTo({top:0}); return; }
+  const s = e.target.closest('[data-sc]'); if (s) { sc = s.getAttribute('data-sc'); try { localStorage.setItem('nsm-scen', sc); } catch (err) {} render(); return; }
+  const d = e.target.closest('[data-depth]'); if (d && !d.disabled) {
+    const p = parse(route()), lv = +d.getAttribute('data-depth');
+    const to = lv === 0 ? '' : lv === 1 ? ST[p.st].id : lv === 2 ? p.sx : p.sx + '-numbers';
+    if (to === route()) return; location.hash = to; }
+});
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
