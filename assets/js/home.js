@@ -9,16 +9,16 @@ const intro=stage.querySelector('.intro'),cue=stage.querySelector('.cue');
 const stops=[...stage.querySelectorAll('.stopcard')],prog=[...stage.querySelectorAll('.prog a')];
 const hudEl=stage.querySelector('.hud'),hudScale=stage.querySelector('[data-hud=scale]'),hudBar=stage.querySelector('[data-hud=bar]'),hudBarL=stage.querySelector('[data-hud=barl]'),hudMode=stage.querySelector('[data-hud=mode]');
 const W=World(cv,{seed:20261123});
-const BANDS=[[0,.06],[.10,.27],[.35,.50],[.60,.75],[.85,1.01]];
+const BANDS=[[0,.08],[.11,.31],[.33,.54],[.56,.77],[.79,1.01]];
 const MODES=['Region','Region','Site','Aerial · 400 ft','Building'];
 let K=[],p=0,tp=0,mx=0,my=0,tmx=0,tmy=0,t0=performance.now(),last=0,dirty=true,visible=true;
 
 function keys(){
   const Sr=W.fitRegion(),Ss=W.fitSite(),Sb=W.fitBuilding();
   // p, S, tilt, extrude, theta(deg), contour, plan, rings, flight, iso, highlight, fadeLeft
-  K=[[0,Sr*.62,0,0,0,1,0,0,0,0,0,1],[.10,Sr*.8,0,0,0,1,.1,1,0,0,0,.55],[.26,Sr*1.02,0,0,0,1,.3,1,0,0,0,0],
-     [.37,Ss,0,0,6,.1,1,0,0,0,.35,0],[.49,Ss*1.1,0,0,10,.03,1,0,0,0,.6,0],[.61,Ss*.95,0,0,20,.03,1,0,1,0,.4,0],[.74,Ss*1.05,0,0,28,.03,1,0,1,0,.4,0],
-     [.86,Sb,1,1,45,0,1,0,0,1,1,0],[1,Sb*1.08,1,1,53,0,1,0,0,1,1,0]];
+  K=[[0,Sr*.62,0,0,0,1,0,0,0,0,0,1],[.11,Sr*.8,0,0,0,1,.1,1,0,0,0,.55],[.28,Sr*1.02,0,0,0,1,.3,1,0,0,0,0],
+     [.36,Ss,0,0,6,.1,1,0,0,0,.35,0],[.51,Ss*1.1,0,0,10,.03,1,0,0,0,.6,0],[.59,Ss*.95,0,0,20,.03,1,0,1,0,.4,0],[.74,Ss*1.05,0,0,28,.03,1,0,1,0,.4,0],
+     [.83,Sb,1,1,45,0,1,0,0,1,1,0],[1,Sb*1.08,1,1,53,0,1,0,0,1,1,0]];
 }
 keys();
 function apply(pp){
@@ -39,7 +39,7 @@ function hud(){
   let m=0;BANDS.forEach((b,i)=>{if(p>=b[0]-.04)m=i});hudMode.textContent=MODES[m];
 }
 function ui(){
-  const io=1-smooth(clamp((p-.035)/.07,0,1));intro.style.opacity=io;intro.style.transform=`translateY(${-p*90}px)`;intro.style.visibility=io<.01?'hidden':'visible';
+  const io=1-smooth(clamp((p-.06)/.05,0,1));intro.style.opacity=io;intro.style.transform=`translateY(${-p*90}px)`;intro.style.visibility=io<.01?'hidden':'visible';
   cue.style.opacity=p>.02?0:1;if(W.w<=760)hudEl.style.opacity=1-io;
   stops.forEach((s,i)=>{const b=BANDS[i+1];s.classList.toggle('on',p>=b[0]&&p<=b[1])});
   prog.forEach((a,i)=>{const b=BANDS[i+1]||[.995,2];a.classList.toggle('on',i<4?(p>=b[0]-.03&&p<=b[1]):p>.995)});

@@ -18,3 +18,4 @@ Disallow: /printed-community/
 
 User-agent: *
 Disallow:
+Sitemap: https://ibarzabalhec.github.io/sitemap.xml

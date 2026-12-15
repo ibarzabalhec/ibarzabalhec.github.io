@@ -6,17 +6,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BG={light:'#F4F6F5',dark:'#101216'};
 
 /* theme: the new ground prints in, one band per pass, each pass the other way */
-function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('hir-theme',t)}catch(e){}
+function setTheme(t,keep){root.setAttribute('data-theme',t);if(keep)try{localStorage.setItem('hir-theme-choice',t)}catch(e){}
   document.querySelectorAll('.thm').forEach(b=>b.setAttribute('aria-label',t==='dark'?'Use the light theme':'Use the dark theme'));
   window.dispatchEvent(new CustomEvent('themechange',{detail:t}))}
 function toggleTheme(){
   const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  if(reduce||!document.body.animate){setTheme(next);return}
+  if(reduce||!document.body.animate){setTheme(next,1);return}
   const ov=document.createElement('div');ov.className='theme-print';const n=7;
   for(let i=0;i<n;i++){const s=document.createElement('i');s.style.background=BG[next];ov.appendChild(s)}
   document.body.appendChild(ov);
   const anims=[...ov.children].map((s,i)=>s.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:260,delay:i*42,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}));
-  Promise.all(anims.map(a=>a.finished)).then(()=>{setTheme(next);requestAnimationFrame(()=>{ov.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).finished.then(()=>ov.remove())})});
+  Promise.all(anims.map(a=>a.finished)).then(()=>{setTheme(next,1);requestAnimationFrame(()=>{ov.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).finished.then(()=>ov.remove())})});
 }
 document.querySelectorAll('.thm').forEach(b=>b.addEventListener('click',toggleTheme));
 setTheme(root.getAttribute('data-theme')||'light');
@@ -71,4 +71,33 @@ document.querySelectorAll('[data-gallery]').forEach(g=>{
   g.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('click',()=>open(items,+el.getAttribute('data-i'))));
 });
 window.HIR={open};
+})();
+/* use a tool inside its project page (desktop) */
+document.querySelectorAll('.onlive').forEach(btn=>btn.addEventListener('click',()=>{
+  const m=btn.closest('.pp-media'),frame=m.querySelector('.frame'),acts=m.querySelector('.onacts'),src=btn.getAttribute('data-live'),name=btn.getAttribute('data-name')||'Live tool';
+  const box=document.createElement('div');box.className='livebox';
+  box.innerHTML='<iframe title="'+name.replace(/"/g,'&quot;')+'" allow="fullscreen" allowfullscreen></iframe><div class="livebar"><span><i></i>Live · '+name.replace(/</g,'&lt;')+'</span><span class="sp"></span><a class="btn" target="_blank" rel="noopener">Open full screen</a><button type="button" class="btn">Close</button></div>';
+  box.querySelector('iframe').src=src;box.querySelector('a').href=src;
+  frame.hidden=true;acts.hidden=true;m.insertBefore(box,frame);
+  box.querySelector('button').addEventListener('click',()=>{box.remove();frame.hidden=false;acts.hidden=false;btn.focus()});
+  box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}));
+/* start a video only when it is near the screen */
+(()=>{const vs=document.querySelectorAll('video[data-src]');if(!vs.length)return;
+  if(!('IntersectionObserver' in window)){vs.forEach(v=>{v.src=v.dataset.src;v.play().catch(()=>{})});return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()}),{rootMargin:'300px'});
+  vs.forEach(v=>io.observe(v));})();
+/* living cards: a short clip of the tool over its still */
+(()=>{const C=['galleria','lakeside','printed-day'];
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const els=[...document.querySelectorAll('[data-clip]')].filter(e=>C.includes(e.dataset.clip));if(!els.length)return;
+  const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function vid(el){if(el._v)return el._v;const im=el.querySelector('img');if(!im)return null;
+    const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.className='clip';v.setAttribute('aria-hidden','true');
+    v.src=im.currentSrc.replace(/img\/[^/]+$/,'clips/'+el.dataset.clip+'.mp4');v.addEventListener('playing',()=>v.classList.add('on'));el.appendChild(v);return el._v=v}
+  const play=el=>{const v=vid(el);if(v)v.play().catch(()=>{})},stop=el=>{const v=el._v;if(v){v.pause();v.classList.remove('on')}};
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.target):stop(e.target)),{threshold:.55});
+  els.forEach(el=>{const card=el.closest('.pcard');
+    if(card&&hover){card.addEventListener('mouseenter',()=>play(el));card.addEventListener('mouseleave',()=>stop(el))}
+    else io.observe(el)});
 })();

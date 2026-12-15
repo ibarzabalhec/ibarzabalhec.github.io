@@ -87,7 +87,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.05}
 .pill{display:inline-block;font:500 12.5px var(--mono);border-radius:99px;padding:4px 10px;background:color-mix(in srgb,var(--a) var(--tint),var(--card));color:var(--at);white-space:nowrap}
 
 /* ---------- home: descent ---------- */
-.descent{position:relative;height:520vh}
+.descent{position:relative;height:580vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .intro{position:absolute;left:0;right:0;top:0;padding-top:clamp(84px,13vh,150px);pointer-events:none;will-change:opacity,transform}
@@ -427,17 +427,18 @@ html.reel .stage .intro{opacity:0!important}
 @media(max-width:600px){.live li{padding:14px 16px}.live span{font-size:14px}}
 
 /* reel v3: dark ground, one figure at full scale */
-#reel{background:#0B0C0E;color:#F1F3F2}
+#reel{--rg:#F4F6F5;--ri:#16181B;--rmu:#5D6167;--rti:#CBD1CD;background:var(--rg);color:var(--ri)}
+:root[data-theme=dark] #reel{--rg:#0B0C0E;--ri:#F1F3F2;--rmu:#8D939B;--rti:#30343C}
 html.reel #reel{animation:reelsafe .01s linear 12s forwards}
-#reel .rm{color:#F1F3F2}
+#reel .rm{color:var(--ri)}
 #reel .rl{right:var(--pad);bottom:clamp(20px,5vh,48px);gap:2px;pointer-events:none}
 #reel .rl b{font-size:max(104px,min(23vw,32vh));line-height:.84;letter-spacing:-.045em;white-space:nowrap;align-self:flex-start;margin-left:-.03em}
-#reel .rl .rlab{font:640 clamp(19px,2.3vw,34px)/1.15 var(--sans);font-stretch:110%;color:#F1F3F2;margin-top:clamp(8px,1.4vh,18px)}
-#reel .rl span,#reel .rk{color:#8D939B}
-#reel .rt i{background:#30343C}#reel .rt i.on{background:#F1F3F2}
+#reel .rl .rlab{font:640 clamp(19px,2.3vw,34px)/1.15 var(--sans);font-stretch:110%;color:var(--ri);margin-top:clamp(8px,1.4vh,18px)}
+#reel .rl span,#reel .rk{color:var(--rmu)}
+#reel .rt i{background:var(--rti)}#reel .rt i.on{background:var(--ri)}
 #reel .rn{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;pointer-events:none}
 #reel .rn b{font-size:clamp(56px,13.5vw,230px);font-weight:780;font-stretch:125%;letter-spacing:-.04em;line-height:.9}
-#reel .rn span{font:500 clamp(12px,1.2vw,15px) var(--mono);color:#8D939B;margin-top:clamp(14px,2.4vh,28px)}
+#reel .rn span{font:500 clamp(12px,1.2vw,15px) var(--mono);color:var(--rmu);margin-top:clamp(14px,2.4vh,28px)}
 #reel.name .rl,#reel.name .rm{opacity:0!important}
 #reel.name .rn{opacity:1}
 #reel.name .rn b{animation:rnin .7s cubic-bezier(.2,.7,.2,1) both}
@@ -476,3 +477,48 @@ html.reel #reel{animation:reelsafe .01s linear 12s forwards}
   .photos button:first-child{grid-column:1/-1}
   .pcards.one .pcard .b{padding:18px 20px 20px}
 }
+/* live tool inside the project page */
+.pp-media .onacts{position:absolute;right:16px;top:calc(clamp(24px,3vw,40px) + 16px);z-index:2;display:flex;gap:8px}
+.pp-media .onacts[hidden],.pp-media .frame[hidden]{display:none}
+.pp-media .onacts .onframe{position:static;box-shadow:var(--shadow-lg)}
+.pp-media .onacts .onlive{box-shadow:var(--shadow-lg)}
+.pp-media .onacts .onframe{background:var(--card);color:var(--ink)}
+.livebox{border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;height:min(82vh,calc((100vw - 2*var(--pad))*.625));min-height:520px}
+.livebox iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+.livebar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
+.livebar .sp{flex:1}.livebar span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sec,var(--cedar));margin-right:8px;vertical-align:1px}
+.livebar .btn{font-size:13.5px;padding:8px 14px}
+@media (max-width:900px){.pp-media .onlive{display:none}.pp-media .onacts{right:10px}}
+@media (max-width:760px){.pp-media .onacts{display:none}}
+.pp-media{container-type:inline-size}
+@media (min-width:761px){.pp-media .onacts{right:auto;left:50%;top:calc(clamp(24px,3vw,40px) + 31.25cqw);transform:translate(-50%,-50%)}
+.pp-media .onacts .btn{font-size:16px;padding:13px 20px}}
+/* page-to-page: the card image becomes the project image */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* living cards: a short clip of the tool plays over its still */
+.th,.frame{position:relative}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none;border-radius:inherit}
+.clip.on{opacity:1}
+/* every page change: the new page prints in from below, the old one settles back. Back prints from above. */
+.nav{view-transition-name:nav}
+@keyframes vt-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-out{to{opacity:.3;transform:scale(.985)}}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.7,.1,1);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-out}
+::view-transition-new(root){animation-name:vt-up}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:vt-down}
+::view-transition-group(nav){z-index:5}
+/* press feedback */
+a,button{-webkit-tap-highlight-color:transparent}
+.btn,.ib{transition:transform .14s cubic-bezier(.2,.7,.1,1),background-color .15s,box-shadow .2s,color .15s}
+.btn:active,.ib:active{transform:scale(.955);transition-duration:.06s}
+.js .pcard:active{transform:scale(.988);transition-duration:.1s}
+.thumbs button:active,.photos button:active,.film:active{transform:scale(.985);transition:transform .08s}
+.stopcard .tree a:active,.nav a:active,.back:active,.nextp:active,.io a:active{opacity:.55}
+@media (prefers-reduced-motion:reduce){.btn:active,.ib:active,.js .pcard:active{transform:none}}
