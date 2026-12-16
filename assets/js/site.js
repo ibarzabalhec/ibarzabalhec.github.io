@@ -88,7 +88,7 @@ document.querySelectorAll('.onlive').forEach(btn=>btn.addEventListener('click',(
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()}),{rootMargin:'300px'});
   vs.forEach(v=>io.observe(v));})();
 /* living cards: a short clip of the tool over its still */
-(()=>{const C=['galleria','lakeside','printed-day'];
+(()=>{const C=['galleria','lakeside','printed-day','aubrey-village'];
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const els=[...document.querySelectorAll('[data-clip]')].filter(e=>C.includes(e.dataset.clip));if(!els.length)return;
   const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;

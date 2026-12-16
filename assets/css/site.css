@@ -460,7 +460,7 @@ html.reel #reel{animation:reelsafe .01s linear 12s forwards}
 .over .bar{width:0;min-width:100%}
 @media (max-width:700px){.over{padding:12px;align-items:center}.over .box{border-radius:16px}.over .img img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 150px)}.over .vid{width:calc(100vw - 24px)}}
 .cred.four{grid-template-columns:repeat(4,minmax(0,1fr))}.cred.four h4{font-size:19px}@media (max-width:1100px){.cred.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.cred.four{grid-template-columns:minmax(0,1fr)}}
-.feature .grid.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}@media (max-width:900px){.feature .grid.flip{grid-template-columns:minmax(0,1fr)}.feature .grid.flip .frame{order:-1}}.feature.s-gal{--sec:var(--cedar)}
+.feature .grid.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}@media (max-width:900px){.feature .grid.flip{grid-template-columns:minmax(0,1fr)}.feature .grid.flip .frame{order:-1}}.feature.s-gal{--sec:var(--cedar);--a:var(--drift);--at:var(--drift-t)}
 /* audit 2026-12-14 */
 .wrap.cv{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px);padding-left:var(--pad);padding-right:var(--pad)}
 .io li b a{display:inline;padding:0}
@@ -522,3 +522,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 .thumbs button:active,.photos button:active,.film:active{transform:scale(.985);transition:transform .08s}
 .stopcard .tree a:active,.nav a:active,.back:active,.nextp:active,.io a:active{opacity:.55}
 @media (prefers-reduced-motion:reduce){.btn:active,.ib:active,.js .pcard:active{transform:none}}
+
+/* intro v5: a montage with no captions, then only the name */
+#reel .rl{display:none}
+#reel .rn b{font-size:clamp(64px,15.5vw,270px)}
+#reel.name .rn b{animation:none}
+html.reel #reel{animation:reelsafe .01s linear 9s forwards}
+
+/* resume: certificates sit under the degrees at a smaller size */
+.job:has(+.certs){border-bottom:1px solid var(--rule);margin-bottom:22px;padding-bottom:26px}
+.certs h4{font:500 13px var(--mono);color:var(--mute);margin:0 0 10px;font-weight:500}
+.cert{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:4px 18px;align-items:baseline;padding:7px 0}
+.cert b{font-size:16px;font-weight:620}
+.cert .r{color:var(--mute);font-size:14.5px}
+.cert .d{font:400 13.5px var(--mono);color:var(--mute);white-space:nowrap}
+@media(max-width:700px){.cert{grid-template-columns:1fr auto}.cert .r{grid-column:1/-1;grid-row:2}}

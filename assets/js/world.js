@@ -73,7 +73,8 @@ function World(canvas,opt){
   opt=opt||{};
   const ctx=canvas.getContext('2d'),mobile=matchMedia('(max-width:760px)').matches;
   const H=terrain(opt.seed||20261123);
-  const coarse=contours(H,34000,mobile?700:520,22);
+  const ar=Math.max(innerWidth/Math.max(1,innerHeight),innerHeight/Math.max(1,innerWidth)),RC=34000*1.3*Math.min(2.6,Math.max(1,ar*.85));
+  const coarse=contours(H,RC,Math.max(mobile?700:520,2*RC/190),22);
   const fine=contours(H,7600,mobile?150:110,22);
   const D=district(opt.seed||20261123,mobile?7:9,mobile?8:8);
   const W={canvas,ctx,D,cam:{cx:0,cy:0,S:.03,th:0,t:0,e:0,ox:0,oy:0},
