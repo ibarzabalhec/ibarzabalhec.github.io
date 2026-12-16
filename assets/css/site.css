@@ -537,3 +537,11 @@ html.reel #reel{animation:reelsafe .01s linear 9s forwards}
 .cert .r{color:var(--mute);font-size:14.5px}
 .cert .d{font:400 13.5px var(--mono);color:var(--mute);white-space:nowrap}
 @media(max-width:700px){.cert{grid-template-columns:1fr auto}.cert .r{grid-column:1/-1;grid-row:2}}
+
+/* replay the intro: a drone seen from above; its rotors turn on hover and spin up on a click */
+.ib.replay .cam{fill:var(--sound-t)}.ib.replay .pr{transform-box:fill-box;transform-origin:center}
+.ib.replay svg{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.ib.replay:hover .pr,.ib.replay:focus-visible .pr{animation:rotor .5s linear infinite}
+.ib.replay.go .pr{animation:rotor .13s linear infinite}.ib.replay.go svg{transform:translateY(-5px) scale(.9)}
+@keyframes rotor{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ib.replay{display:none}}

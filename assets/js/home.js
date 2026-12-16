@@ -76,3 +76,6 @@ prog.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();
   const b=BANDS[i+1],target=sec.offsetTop+(sec.offsetHeight-innerHeight)*((b[0]+b[1])/2);scrollTo({top:target,behavior:reduce?'auto':'smooth'})}));
 requestAnimationFrame(frame);
 })();
+
+/* the drone button plays the intro again: it clears the once-a-session flag, lifts off and reloads at the top */
+(function(){const b=document.querySelector('.ib.replay');if(!b)return;b.addEventListener('click',()=>{if(b.classList.contains('go'))return;b.classList.add('go');try{sessionStorage.removeItem('hir-reel')}catch(e){}try{history.scrollRestoration='manual'}catch(e){}setTimeout(()=>{scrollTo(0,0);location.reload()},450)})})();
