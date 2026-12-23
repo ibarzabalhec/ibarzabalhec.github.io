@@ -1,5 +1,5 @@
 /* reel.js · intro, v7 (the block field of v6 with the drawn linework and color panels of v5). One field of blocks that never leaves the screen.
-   It rushes in, flies the route, rises as a district, sorts into a field, stacks into bars, gathers into ten works (the newest study first, a tall tile on the left),
+   It rushes in, flies the route, rises as a district, sorts into a field, stacks into bars, gathers into eleven works (the two newest studies first, as tall tiles on the left),
    and lands as the name. Motion smear on every move, hard cuts between light and dark ground. Tap to skip. */
 (function(){
 'use strict';
@@ -48,11 +48,11 @@ function fBars(){
   let i=0;for(let k=0;k<K&&i<N;k++){const n=k===K-1?N-i:Math.round(wts[k]/tot*N);for(let j=0;j<n&&i<N;j++,i++){const q=j%bw,r=(j/bw)|0;o.push({x:ox+(k*(bw+2)+q)*c+c/2,y:by-r*c-c/2,s:c*.8,z:0,iso:0,ord:k/K*.7+r/200,hot:k===K-2})}}
   while(o.length<N)o.push(Object.assign({},o[o.length-1]));return o}
 function fTiles(){
-  /* ten works: the lead study is one tall tile on the left, the other nine sit in a 3 by 3 block beside it */
-  const B=box(),per=Math.floor(N/12),side=Math.ceil(Math.sqrt(per)),g=mob()?.9:1.3,c=Math.min(B.W/(4*side+3*side*g*.35),B.H/(3*side+2*side*g*.35)),tile=side*c,gap=side*c*g*.35,ox=B.cx-(4*tile+3*gap)/2,oy=B.cy-(3*tile+2*gap)/2,o=[];U.fTiles={ox:ox,oy:oy,t:tile,g:gap};
+  /* eleven works: the two newest studies are tall tiles on the left, the other nine sit in a 3 by 3 block beside them */
+  const B=box(),per=Math.floor(N/15),side=Math.ceil(Math.sqrt(per)),g=mob()?.9:1.3,c=Math.min(B.W/(5*side+4*side*g*.35),B.H/(3*side+2*side*g*.35)),tile=side*c,gap=side*c*g*.35,ox=B.cx-(5*tile+4*gap)/2,oy=B.cy-(3*tile+2*gap)/2,o=[];U.fTiles={ox:ox,oy:oy,t:tile,g:gap};
   const lr=Math.max(1,Math.floor((3*tile+2*gap)/c));
-  for(let i=0;i<N;i++){if(i<3*per){const q=i%side,r=(i/side)|0;o.push({x:ox+q*c+c/2,y:oy+Math.min(lr-1,r)*c+c/2,s:c*.78,z:0,iso:0,ord:0,hot:true});continue}
-   const k=i-3*per,t=Math.min(8,(k/per)|0),j=k-t*per,q=j%side,r=(j/side)|0;o.push({x:ox+(1+t%3)*(tile+gap)+q*c+c/2,y:oy+((t/3)|0)*(tile+gap)+Math.min(side-1,r)*c+c/2,s:c*.78,z:0,iso:0,ord:(t+1)/10,hot:false})}return o}
+  for(let i=0;i<N;i++){if(i<6*per){const L=i<3*per?0:1,j=i-L*3*per,q=j%side,r=(j/side)|0;o.push({x:ox+L*(tile+gap)+q*c+c/2,y:oy+Math.min(lr-1,r)*c+c/2,s:c*.78,z:0,iso:0,ord:L*.05,hot:L===0});continue}
+   const k=i-6*per,t=Math.min(8,(k/per)|0),j=k-t*per,q=j%side,r=(j/side)|0;o.push({x:ox+(2+t%3)*(tile+gap)+q*c+c/2,y:oy+((t/3)|0)*(tile+gap)+Math.min(side-1,r)*c+c/2,s:c*.78,z:0,iso:0,ord:(t+1)/10,hot:false})}return o}
 function fName(){
   /* read the name's own letterforms where the page will show them, and stand one block on each sample */
   const r=nameEl.getBoundingClientRect(),cs=getComputedStyle(nameEl),fs=parseFloat(cs.fontSize),off=document.createElement('canvas');off.width=Math.ceil(w);off.height=Math.ceil(h);
@@ -99,7 +99,7 @@ function under(name,al,ink){/* thin drawn linework behind a formation */
     for(let r=0;r*g.c*5<g.B.H*.92;r++){const y=g.y-r*g.c*5;if(y<g.B.y0)break;ctx.moveTo(g.B.x0,y);ctx.lineTo(g.B.x1,y)}
     ctx.stroke();ctx.globalAlpha=al*.85;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(g.B.x0,g.y+3);ctx.lineTo(g.B.x1,g.y+3);
   }else if(name==='fTiles'){
-    const m=g.g*.28;ctx.rect(g.ox-m,g.oy-m,g.t+2*m,3*g.t+2*g.g+2*m);for(let t=0;t<9;t++){const x=g.ox+(1+t%3)*(g.t+g.g)-m,y=g.oy+((t/3)|0)*(g.t+g.g)-m;ctx.rect(x,y,g.t+2*m,g.t+2*m)}ctx.globalAlpha=al*.55;
+    const m=g.g*.28;for(let L=0;L<2;L++)ctx.rect(g.ox+L*(g.t+g.g)-m,g.oy-m,g.t+2*m,3*g.t+2*g.g+2*m);for(let t=0;t<9;t++){const x=g.ox+(2+t%3)*(g.t+g.g)-m,y=g.oy+((t/3)|0)*(g.t+g.g)-m;ctx.rect(x,y,g.t+2*m,g.t+2*m)}ctx.globalAlpha=al*.55;
   }
   ctx.stroke();ctx.restore()}
 function frame(now){

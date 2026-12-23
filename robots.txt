@@ -1,5 +1,5 @@
 # ibarzabalhec.github.io
-# AI training and answer crawlers may not read the Printed Community Diorama or the Aubrey Lake model.
+# AI training and answer crawlers may not read the Printed Community Diorama, the Aubrey Lake model or the 1111 Lincoln Road model.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ClaudeBot
@@ -16,6 +16,7 @@ User-agent: cohere-ai
 User-agent: Diffbot
 Disallow: /printed-community/
 Disallow: /tools/aubrey-village/
+Disallow: /tools/1111-lincoln-road/
 
 User-agent: *
 Disallow:
